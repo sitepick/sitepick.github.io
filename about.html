@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사이트 소개 | 전기요금 계산기</title>
+<meta name="description" content="전기요금 계산기는 주택용 전기요금 누진제 계산기와 가전 전력 계산기, 절약 가이드를 무료로 제공하는 도구 사이트입니다. 계산 기준과 데이터 출처, 운영 원칙을 안내합니다.">
+<link rel="canonical" href="https://wjdtjrgus2914-sys.github.io/about.html">
+<meta name="theme-color" content="#0d6e63">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="./"><span class="mark">⚡</span>전기요금 계산기</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">요금 계산기</a>
+      <a href="appliance.html">가전 전력 계산기</a>
+      <a href="guide.html">누진제 가이드</a>
+      <a href="about.html" aria-current="page">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container-narrow">
+    <div class="hero">
+      <span class="eyebrow">사이트 소개</span>
+      <h1>전기요금 계산기</h1>
+      <p>전기요금 계산기는 “이번 달 전기요금이 왜 이렇게 나왔지?”라는 질문에 숫자로 답하기 위해 만든 무료 도구 사이트입니다.</p>
+    </div>
+
+    <section class="section prose">
+      <h2>무엇을 할 수 있나요</h2>
+      <div class="tool-cards">
+        <a class="tool-card" href="./">
+          <span class="t-icon">⚡</span>
+          <span class="t-name">주택용 전기요금 계산기</span>
+          <span class="t-desc">한 달 사용량(kWh)으로 누진제·기후환경요금·연료비조정요금·부가세·기금을 반영한 예상 청구액을 계산합니다.</span>
+        </a>
+        <a class="tool-card" href="appliance.html">
+          <span class="t-icon">🔌</span>
+          <span class="t-name">가전 전력 계산기</span>
+          <span class="t-desc">소비전력(W)과 사용시간으로 가전 하나가 한 달에 쓰는 전력량과 실제로 늘어나는 요금을 계산합니다.</span>
+        </a>
+        <a class="tool-card" href="guide.html">
+          <span class="t-icon">📘</span>
+          <span class="t-name">누진제 가이드</span>
+          <span class="t-desc">2026년 요금표, 누진 구조, 계절별 기준, 계산 예시와 절약 방법을 정리한 안내서입니다.</span>
+        </a>
+      </div>
+
+      <h2>왜 만들었나요</h2>
+      <p>전기요금 고지서는 항목이 많고, 누진제는 “구간별로 따로 계산한다”는 점이 직관적이지 않습니다. 특히 200kWh·400kWh 경계에서 기본요금이 한 번에 올라가는 구조는 미리 알기 어렵습니다. 이 사이트는 공개된 한국전력 요금표를 그대로 적용해, 내가 쓴 사용량이 어떤 구간에 들어가고 각 항목이 얼마인지 한 화면에서 보여 주는 것을 목표로 합니다.</p>
+
+      <h2>계산 기준과 데이터 출처</h2>
+      <ul>
+        <li><strong>요금표</strong>: 한국전력공사 주택용 전기요금표(주택용 저압·고압, 적용일 2023년 11월 9일). 2026년 4분기까지 동일한 요금표가 적용되고 있습니다.</li>
+        <li><strong>연료비조정단가</strong>: 2026년 4분기(10~12월분) +5.0원/kWh — 한국전력 2026년 9월 21일 공지.</li>
+        <li><strong>기후환경요금</strong>: 9.0원/kWh (2023년 1월부터).</li>
+        <li><strong>전력산업기반기금</strong>: 2.7% (2025년 7월 1일 사용분부터).</li>
+        <li><strong>부가가치세</strong>: 10%.</li>
+        <li><strong>계산 규칙</strong>: 원 미만 절사(전력량요금·기후환경요금·연료비조정요금), 원 미만 반올림(부가가치세), 10원 미만 절사(전력산업기반기금·최종 청구액) — 한전 요금표 계산 방식과 동일하게 적용합니다.</li>
+      </ul>
+      <p>모든 계산은 이용자의 브라우저에서 이루어지며, 입력한 사용량이 서버로 전송되거나 저장되지 않습니다. 화면의 편의를 위해 계약 종류·계절·사용량을 브라우저에 임시 저장(localStorage)할 수 있으며, 브라우저 설정에서 언제든 삭제할 수 있습니다.</p>
+
+      <h2>운영 원칙</h2>
+      <ul>
+        <li><strong>정확성</strong>: 단가와 요율이 바뀌면 확인 후 반영하고, 페이지 하단에 마지막 확인일을 표시합니다.</li>
+        <li><strong>투명성</strong>: 계산 결과는 참고용 추정치이며, 실제 청구 금액은 한전 고지서가 기준임을 모든 페이지에 명시합니다.</li>
+        <li><strong>무관계 고지</strong>: 이 사이트는 한국전력공사 및 정부 기관과 무관한 독립 정보 사이트입니다.</li>
+        <li><strong>광고</strong>: 사이트 운영을 위해 광고를 게재할 수 있습니다. 광고는 콘텐츠와 구분되며, 광고 게재로 계산 결과나 안내 내용이 달라지지 않습니다.</li>
+        <li><strong>개인정보</strong>: 회원가입이 없고, 이름·전화번호 같은 개인정보를 수집하지 않습니다. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 참고하세요.</li>
+      </ul>
+
+      <h2>알아두실 점</h2>
+      <ul>
+        <li>이 사이트는 일반 가구(주택용)를 대상으로 합니다. 산업용·일반용 전력 요금은 계산하지 않습니다.</li>
+        <li>복지할인, 대가족 요금, TV 수신료, 공동전기료, 연체료는 계산에 포함되지 않습니다.</li>
+        <li>아파트 단지가 고압으로 계약한 경우 관리비 전기료는 단지 평균 사용량으로 계산될 수 있어 차이가 날 수 있습니다.</li>
+        <li>검침 기간이 계절 경계에 걸친 달은 한전이 날짜 비율로 나누어 계산하므로 결과가 달라질 수 있습니다.</li>
+      </ul>
+
+      <h2>업데이트 기록</h2>
+      <ul>
+        <li><strong>2026년 12월 15일</strong> — 사이트 공개. 2026년 4분기 요금표·연료비조정단가 기준으로 계산기와 가이드 게시.</li>
+      </ul>
+
+      <h2>문의</h2>
+      <p>오류 정정 요청, 요금 기준 변경 제안, 기타 문의는 <a href="contact.html">문의 페이지</a>를 참고해 주세요.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="./"><span class="mark">⚡</span>전기요금 계산기</a>
+        <p>주택용 전기요금 누진제 계산기와 가전 전력 계산기, 절약 가이드를 한곳에 모은 무료 도구 사이트입니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="./">요금 계산기</a>
+        <a href="appliance.html">가전 전력 계산기</a>
+        <a href="guide.html">누진제 가이드</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="contact.html">문의하기</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>이 사이트의 계산 결과는 공개된 요금표를 기준으로 한 참고용 추정치이며, 실제 청구 금액은 한국전력공사 고지서가 기준입니다.</p>
+      <p>© 2026 전기요금 계산기 · 한국전력공사와 무관한 독립 정보 사이트입니다.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

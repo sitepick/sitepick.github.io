@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>가전제품 전기요금 계산기 (소비전력·사용시간) | 전기요금 계산기</title>
+<meta name="description" content="가전제품의 소비전력(W)과 하루 사용시간, 사용일수만 넣으면 한 달 전력 사용량(kWh)과 예상 전기요금을 계산합니다. 누진 구간 변화까지 반영해 실제로 늘어나는 금액을 보여줍니다.">
+<meta name="keywords" content="가전 전력 계산기, 소비전력 계산, 에어컨 전기요금, 전기히터 전기요금, kWh 계산, 대기전력">
+<link rel="canonical" href="https://wjdtjrgus2914-sys.github.io/appliance.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="가전제품 전기요금 계산기 (소비전력·사용시간)">
+<meta property="og:description" content="소비전력(W)과 사용시간으로 가전 하나가 한 달에 쓰는 전력량과 요금을 계산합니다.">
+<meta name="theme-color" content="#0d6e63">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="./"><span class="mark">⚡</span>전기요금 계산기</a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="./">요금 계산기</a>
+      <a href="appliance.html" aria-current="page">가전 전력 계산기</a>
+      <a href="guide.html">누진제 가이드</a>
+      <a href="about.html">사이트 소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="hero">
+      <span class="eyebrow">소비전력 × 사용시간 = 전력량</span>
+      <h1>가전제품 전기요금 계산기</h1>
+      <p>제품 라벨이나 설명서에 적힌 <strong>소비전력(W)</strong>과 하루 사용시간을 넣으면, 그 가전이 한 달에 쓰는 전력량(kWh)과 <strong>실제로 늘어나는 전기요금</strong>을 계산합니다. 우리 집 기존 사용량을 함께 넣으면 누진 구간이 바뀌는 것까지 반영합니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- 입력 -->
+      <div>
+        <div class="card">
+          <h2 class="card-title">가전 정보 입력 <span class="hint">라벨의 정격소비전력을 확인하세요</span></h2>
+
+          <div class="field">
+            <label for="appName">가전 이름 <span class="sub">(선택)</span></label>
+            <div class="num-box" style="width:100%">
+              <input id="appName" type="text" value="에어컨" maxlength="30" style="width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:600" aria-label="가전 이름">
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="num-row">
+              <label for="wattInput" class="field-label" style="margin:0">소비전력</label>
+              <div class="num-box">
+                <input id="wattInput" type="number" min="1" max="10000" step="10" value="700" inputmode="numeric" aria-label="소비전력(W)">
+                <span class="unit">W</span>
+              </div>
+            </div>
+            <p class="note">예: 벽걸이 에어컨 700W, 스탠드 에어컨 1,800W, 전기히터 1,500W, LED 전구 10W</p>
+          </div>
+
+          <div class="field">
+            <div class="num-row">
+              <label for="hoursInput" class="field-label" style="margin:0">하루 사용시간</label>
+              <div class="num-box">
+                <input id="hoursInput" type="number" min="0" max="24" step="0.5" value="6" inputmode="decimal" aria-label="하루 사용시간(시간)">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <input id="hoursRange" type="range" min="0" max="24" step="0.5" value="6" aria-label="하루 사용시간 슬라이더">
+          </div>
+
+          <div class="field">
+            <div class="num-row">
+              <label for="daysInput" class="field-label" style="margin:0">한 달 사용일수</label>
+              <div class="num-box">
+                <input id="daysInput" type="number" min="1" max="31" step="1" value="30" inputmode="numeric" aria-label="한 달 사용일수">
+                <span class="unit">일</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="num-row">
+              <label for="qtyInput" class="field-label" style="margin:0">대수</label>
+              <div class="num-box">
+                <input id="qtyInput" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" aria-label="대수">
+                <span class="unit">대</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">우리 집 요금 조건 <span class="hint">추가 요금 계산에 사용</span></h2>
+          <div class="field">
+            <span class="field-label">계약 종류</span>
+            <div class="seg-group" role="group" aria-label="계약 종류 선택">
+              <button type="button" class="seg-btn active" data-voltage="low">주택용 저압</button>
+              <button type="button" class="seg-btn" data-voltage="high">주택용 고압</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">사용한 달(계절)</span>
+            <div class="seg-group" role="group" aria-label="계절 선택">
+              <button type="button" class="seg-btn active" data-season="other">기타 계절</button>
+              <button type="button" class="seg-btn" data-season="summer">하계 (7~8월)</button>
+              <button type="button" class="seg-btn" data-season="winter">동계 (12~2월)</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="num-row">
+              <label for="baseKwhInput" class="field-label" style="margin:0">이 가전을 빼고 쓰는 한 달 사용량</label>
+              <div class="num-box">
+                <input id="baseKwhInput" type="number" min="0" max="3000" step="10" value="300" inputmode="numeric" aria-label="기존 한 달 사용량(kWh)">
+                <span class="unit">kWh</span>
+              </div>
+            </div>
+            <p class="note">고지서의 지난달 사용량을 넣으면 이 가전을 더했을 때의 요금 차이를 정확히 볼 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 결과 -->
+      <div>
+        <div class="meter" aria-live="polite">
+          <div class="meter-top">
+            <span class="meter-label" id="meterLabel">한 달 예상 추가 요금</span>
+            <span class="tier-badge tier-2" id="tierBadge">2단계</span>
+          </div>
+          <div class="meter-amount" id="totalAmount">41,610<span>원</span></div>
+          <div class="meter-meta">
+            <span id="meterSub">월 126 kWh · kWh당 약 330원</span>
+            <span id="meterDays">하루 4.2 kWh</span>
+          </div>
+          <div class="cliff-tip" id="cliffTip"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2 class="card-title">계산 상세</h2>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="k-label">하루 전력량</div>
+              <div class="k-value" id="kwhDay">4.2<small>kWh</small></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">한 달 전력량</div>
+              <div class="k-value" id="kwhMonth">126<small>kWh</small></div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">한 달 사용시간</div>
+              <div class="k-value" id="hoursMonth">180<small>시간</small></div>
+            </div>
+          </div>
+          <table class="receipt" style="margin-top:14px">
+            <tbody id="detailTable"></tbody>
+          </table>
+          <p class="note">추가 요금은 이 가전을 더했을 때 <em>누진 구간이 올라가는 효과까지</em> 반영한 값입니다. 같은 가전이라도 우리 집 사용량이 많을수록 추가 요금이 커집니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="font-size:22px;font-weight:800;letter-spacing:-.02em;margin:30px 0 6px">자주 쓰는 가전 소비전력</h2>
+      <p style="margin:0 0 14px;color:var(--text-soft)">아래 값을 누르면 위 입력칸이 자동으로 채워집니다. 표시된 소비전력은 일반적인 정격소비전력으로, 제품마다 다를 수 있습니다.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <caption>가전제품별 일반적인 소비전력과 하루 사용시간 예시 (누르면 입력값에 반영)</caption>
+          <thead>
+            <tr>
+              <th scope="col">가전</th>
+              <th scope="col">소비전력</th>
+              <th scope="col">하루 사용 예시</th>
+              <th scope="col">월 전력량 기준</th>
+              <th scope="col">선택</th>
+            </tr>
+          </thead>
+          <tbody id="presetTable">
+            <tr><td>벽걸이 에어컨</td><td class="num">700 W</td><td class="num">6시간</td><td class="num">약 126 kWh</td><td><button type="button" class="chip" data-w="700" data-h="6" data-n="벽걸이 에어컨">적용</button></td></tr>
+            <tr><td>스탠드 에어컨</td><td class="num">1,800 W</td><td class="num">5시간</td><td class="num">약 270 kWh</td><td><button type="button" class="chip" data-w="1800" data-h="5" data-n="스탠드 에어컨">적용</button></td></tr>
+            <tr><td>전기히터·온풍기</td><td class="num">1,500 W</td><td class="num">3시간</td><td class="num">약 135 kWh</td><td><button type="button" class="chip" data-w="1500" data-h="3" data-n="전기히터">적용</button></td></tr>
+            <tr><td>전기장판(1인)</td><td class="num">200 W</td><td class="num">8시간</td><td class="num">약 48 kWh</td><td><button type="button" class="chip" data-w="200" data-h="8" data-n="전기장판">적용</button></td></tr>
+            <tr><td>의류건조기</td><td class="num">1,500 W</td><td class="num">1시간(주 3회)</td><td class="num">약 19 kWh</td><td><button type="button" class="chip" data-w="1500" data-h="1" data-n="건조기(주 3회)">적용</button></td></tr>
+            <tr><td>드럼세탁기</td><td class="num">500 W</td><td class="num">1.5시간(주 4회)</td><td class="num">약 30 kWh</td><td><button type="button" class="chip" data-w="500" data-h="1.5" data-n="세탁기(주 4회)">적용</button></td></tr>
+            <tr><td>전기밥솥(취사+보온)</td><td class="num">400 W</td><td class="num">2시간</td><td class="num">약 24 kWh</td><td><button type="button" class="chip" data-w="400" data-h="2" data-n="전기밥솥">적용</button></td></tr>
+            <tr><td>인덕션</td><td class="num">1,800 W</td><td class="num">1시간</td><td class="num">약 54 kWh</td><td><button type="button" class="chip" data-w="1800" data-h="1" data-n="인덕션">적용</button></td></tr>
+            <tr><td>전자레인지</td><td class="num">1,000 W</td><td class="num">0.3시간</td><td class="num">약 9 kWh</td><td><button type="button" class="chip" data-w="1000" data-h="0.3" data-n="전자레인지">적용</button></td></tr>
+            <tr><td>전기주전자</td><td class="num">1,500 W</td><td class="num">0.3시간</td><td class="num">약 13 kWh</td><td><button type="button" class="chip" data-w="1500" data-h="0.3" data-n="전기주전자">적용</button></td></tr>
+            <tr><td>냉장고(컴프레서 평균)</td><td class="num">40 W</td><td class="num">24시간</td><td class="num">약 29 kWh</td><td><button type="button" class="chip" data-w="40" data-h="24" data-n="냉장고">적용</button></td></tr>
+            <tr><td>TV(40~50인치)</td><td class="num">120 W</td><td class="num">4시간</td><td class="num">약 14 kWh</td><td><button type="button" class="chip" data-w="120" data-h="4" data-n="TV">적용</button></td></tr>
+            <tr><td>데스크톱 PC</td><td class="num">200 W</td><td class="num">5시간</td><td class="num">약 30 kWh</td><td><button type="button" class="chip" data-w="200" data-h="5" data-n="데스크톱 PC">적용</button></td></tr>
+            <tr><td>노트북</td><td class="num">60 W</td><td class="num">5시간</td><td class="num">약 9 kWh</td><td><button type="button" class="chip" data-w="60" data-h="5" data-n="노트북">적용</button></td></tr>
+            <tr><td>공기청정기</td><td class="num">40 W</td><td class="num">12시간</td><td class="num">약 14 kWh</td><td><button type="button" class="chip" data-w="40" data-h="12" data-n="공기청정기">적용</button></td></tr>
+            <tr><td>선풍기</td><td class="num">45 W</td><td class="num">6시간</td><td class="num">약 8 kWh</td><td><button type="button" class="chip" data-w="45" data-h="6" data-n="선풍기">적용</button></td></tr>
+            <tr><td>LED 전구(10W) 5개</td><td class="num">50 W</td><td class="num">5시간</td><td class="num">약 8 kWh</td><td><button type="button" class="chip" data-w="50" data-h="5" data-n="LED 조명 5개">적용</button></td></tr>
+            <tr><td>헤어드라이어</td><td class="num">1,500 W</td><td class="num">0.2시간</td><td class="num">약 9 kWh</td><td><button type="button" class="chip" data-w="1500" data-h="0.2" data-n="헤어드라이어">적용</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow prose">
+      <h2>소비전력(W)을 전기요금으로 바꾸는 방법</h2>
+      <p>전기요금은 ‘전력(W)’이 아니라 ‘전력량(kWh)’에 매겨집니다. 1kWh는 1,000W짜리 제품을 1시간 쓰는 양입니다. 그래서 계산식은 다음 한 줄로 정리됩니다.</p>
+      <div class="callout">
+        <strong>월 전력량(kWh) = 소비전력(W) ÷ 1,000 × 하루 사용시간 × 사용일수 × 대수</strong><br>
+        예: 700W 에어컨을 하루 6시간, 30일 사용 → 700 ÷ 1,000 × 6 × 30 = <strong>126kWh</strong>
+      </div>
+      <p>여기에 이 사이트의 <a href="./">주택용 전기요금 계산기</a>가 쓰는 단가(누진 구간별 전력량요금 + 기후환경요금 9.0원 + 연료비조정요금 5.0원 + 부가세 10% + 전력산업기반기금 2.7%)를 적용하면 예상 요금이 나옵니다.</p>
+
+      <h3>정격소비전력과 실제 사용량은 다릅니다</h3>
+      <p>제품 라벨의 소비전력은 ‘최대로 돌릴 때’의 값(정격)인 경우가 많습니다. 실제 사용량은 다음 이유로 달라집니다.</p>
+      <ul>
+        <li><strong>인버터 방식</strong>: 에어컨·냉장고는 설정 온도에 도달하면 출력을 크게 낮춥니다. 정격의 30~60% 수준으로 평균 사용하는 경우가 흔합니다.</li>
+        <li><strong>간헐 운전</strong>: 냉장고는 24시간 내내 최대 출력으로 돌지 않고, 실제로는 컴프레서가 켜졌다 꺼졌다를 반복합니다. 표의 냉장고 값(40W)은 이런 평균을 감안한 값입니다.</li>
+        <li><strong>히터·드라이어처럼 열을 만드는 제품</strong>은 인버터가 없어 정격에 가깝게 전기를 씁니다.</li>
+        <li><strong>대기전력</strong>: 꺼 둔 상태에서도 TV·셋톱박스·충전기 등이 1~5W씩 소비합니다.</li>
+      </ul>
+      <p>그래서 이 계산기의 결과는 ‘이렇게 쓰면 대략 이 정도’를 가늠하는 참고값으로 봐 주세요. 한 달 뒤 한전ON의 사용량과 비교해 보면 우리 집 가전의 실제 소비 수준을 알 수 있습니다.</p>
+
+      <h2>추가 요금이 사용량에 비례하지 않는 이유</h2>
+      <p>같은 126kWh를 쓰더라도, 이미 한 달에 300kWh를 쓰는 집과 800kWh를 쓰는 집에서 늘어나는 금액은 다릅니다. 누진제 때문입니다. 400kWh를 넘긴 집에서는 추가 1kWh에 307.3원이 붙고, 여기에 기후환경요금과 연료비조정요금, 부가세까지 더해져 <strong>실제 1kWh당 370원 안팎</strong>이 됩니다. 위 계산기의 ‘한 달 예상 추가 요금’은 이 차이를 반영한 값입니다.</p>
+
+      <div class="callout">
+        <strong>절약 팁</strong> — 에어컨은 설정온도를 1℃ 올리면 소비전력이 약 7% 줄어드는 것으로 알려져 있습니다. 26℃ 희망온도와 선풍기 조합은 냉방 요금을 크게 낮추는 가장 쉬운 방법입니다. 더 자세한 방법은 <a href="guide.html">누진제 가이드</a>의 절약 항목을 참고하세요.
+      </div>
+
+      <h2>자주 묻는 질문</h2>
+
+      <details class="faq">
+        <summary>에어컨 소비전력은 어디에 적혀 있나요?</summary>
+        <div class="answer">
+          <p>실내기 옆면의 ‘에너지소비효율등급 라벨’이나 제품 설명서의 ‘정격소비전력’ 항목에 적혀 있습니다. 냉방능력(kW)과 소비전력(W)이 함께 표시되므로 두 값을 혼동하지 마세요. 라벨에 ‘월간 소비전력량’이 있다면 그 값이 가장 정확합니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>대기전력만으로 한 달에 얼마나 나오나요?</summary>
+        <div class="answer">
+          <p>가정의 대기전력은 보통 1~2W에서 수십 W까지 다양하며, 셋톱박스·공유기·게임기처럼 대기 상태에서도 전력을 쓰는 제품이 많습니다. 하루 24시간 대기전력 30W를 쓰면 월 21.6kWh로, 3단계 구간에서는 8,000원 안팎이 될 수 있습니다. 멀티탭으로 묶어 두고 외출 시 끄는 것만으로도 줄일 수 있습니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>가전 여러 개를 합쳐서 계산할 수 있나요?</summary>
+        <div class="answer">
+          <p>이 페이지에서는 한 제품씩 계산하는 대신, 계산 결과의 ‘한 달 전력량’을 확인해 <a href="./">주택용 전기요금 계산기</a>의 ‘가전제품 추가 시뮬레이션’에 합산해 보는 방법을 권합니다. 각 가전의 kWh를 더한 뒤 전체 사용량으로 요금을 계산하면 됩니다.</p>
+        </div>
+      </details>
+
+      <details class="faq">
+        <summary>전기요금이 가장 많이 나오는 가전은 무엇인가요?</summary>
+        <div class="answer">
+          <p>일반 가구에서는 냉난방(에어컨·전기히터)이 압도적입니다. 소비전력이 크고 사용시간도 길기 때문입니다. 그다음이 건조기·세탁기·인덕션 같은 ‘열을 쓰는’ 가전이고, 냉장고는 소비전력은 작지만 24시간 돌아 누적 사용량이 큽니다.</p>
+        </div>
+      </details>
+
+      <p class="note" style="margin-top:22px">계산 기준: 한국전력공사 주택용 전기요금표(2023.11.9 시행) · 2026년 4분기 연료비조정단가 +5.0원/kWh · 기후환경요금 9.0원/kWh · 전력산업기반기금 2.7%. 소비전력 값은 제품별로 다르므로 라벨의 정격소비전력을 우선하세요. 마지막 확인: 2026년 12월 15일.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="./"><span class="mark">⚡</span>전기요금 계산기</a>
+        <p>주택용 전기요금 누진제 계산기와 가전 전력 계산기, 절약 가이드를 한곳에 모은 무료 도구 사이트입니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="./">요금 계산기</a>
+        <a href="appliance.html">가전 전력 계산기</a>
+        <a href="guide.html">누진제 가이드</a>
+        <a href="about.html">사이트 소개</a>
+        <a href="contact.html">문의하기</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="terms.html">이용약관</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <p>이 사이트의 계산 결과는 공개된 요금표를 기준으로 한 참고용 추정치이며, 실제 청구 금액은 한국전력공사 고지서가 기준입니다.</p>
+      <p>© 2026 전기요금 계산기 · 한국전력공사와 무관한 독립 정보 사이트입니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/rates.js"></script>
+<script>
+(function () {
+  var E = window.Elec;
+  var state = {
+    voltage: localStorage.getItem('et_voltage') || 'low',
+    season: localStorage.getItem('et_season') || 'other',
+    baseKwh: Number(localStorage.getItem('et_base_kwh') || 300)
+  };
+
+  var el = {
+    name: document.getElementById('appName'),
+    watt: document.getElementById('wattInput'),
+    hours: document.getElementById('hoursInput'),
+    hoursRange: document.getElementById('hoursRange'),
+    days: document.getElementById('daysInput'),
+    qty: document.getElementById('qtyInput'),
+    baseKwh: document.getElementById('baseKwhInput'),
+    total: document.getElementById('totalAmount'),
+    meterSub: document.getElementById('meterSub'),
+    meterDays: document.getElementById('meterDays'),
+    tierBadge: document.getElementById('tierBadge'),
+    cliffTip: document.getElementById('cliffTip'),
+    kwhDay: document.getElementById('kwhDay'),
+    kwhMonth: document.getElementById('kwhMonth'),
+    hoursMonth: document.getElementById('hoursMonth'),
+    detail: document.getElementById('detailTable')
+  };
+
+  function readNum(input, def, min, max) {
+    var v = Number(input.value);
+    if (!isFinite(v)) v = def;
+    v = Math.max(min, Math.min(max, v));
+    return v;
+  }
+
+  function render() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-voltage]'), function (b) {
+      b.classList.toggle('active', b.dataset.voltage === state.voltage);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-season]'), function (b) {
+      b.classList.toggle('active', b.dataset.season === state.season);
+    });
+
+    var watt = readNum(el.watt, 700, 1, 10000);
+    var hours = readNum(el.hours, 6, 0, 24);
+    var days = readNum(el.days, 30, 1, 31);
+    var qty = readNum(el.qty, 1, 1, 20);
+
+    if (document.activeElement !== el.baseKwh) el.baseKwh.value = state.baseKwh;
+    if (document.activeElement !== el.hoursRange) el.hoursRange.value = hours;
+
+    var kwhDay = watt / 1000 * hours * qty;
+    var kwhMonth = kwhDay * days;
+    var hoursMonth = hours * days * qty;
+
+    var res = E.addedCost(state.baseKwh, kwhMonth, state.voltage, state.season);
+    var after = res.after;
+    var marginalUnit = kwhMonth > 0 ? res.diff / kwhMonth : 0;
+
+    el.total.innerHTML = E.won(res.diff) + '<span>원</span>';
+    el.meterSub.textContent = '월 ' + E.num(kwhMonth, kwhMonth < 10 ? 1 : 0) + ' kWh · kWh당 약 ' + E.won(marginalUnit) + '원';
+    el.meterDays.textContent = '하루 ' + E.num(kwhDay, kwhDay < 10 ? 2 : 1) + ' kWh';
+    el.tierBadge.className = 'tier-badge tier-' + after.tier;
+    el.tierBadge.textContent = after.tier === 1 ? '1단계' : after.tier === 2 ? '2단계' : '3단계';
+
+    el.kwhDay.innerHTML = E.num(kwhDay, kwhDay < 10 ? 2 : 1) + '<small>kWh</small>';
+    el.kwhMonth.innerHTML = E.num(kwhMonth, kwhMonth < 10 ? 1 : 0) + '<small>kWh</small>';
+    el.hoursMonth.innerHTML = E.num(hoursMonth, 0) + '<small>시간</small>';
+
+    var tip = '';
+    if (state.baseKwh + kwhMonth > after.c2) {
+      tip = '이 가전을 더하면 3단계 구간에 들어갑니다. 추가 1kWh당 ' + after.unitRates[2] + '원이 적용돼 요금이 빠르게 늘어납니다.';
+    } else if (after.tier === 2) {
+      tip = '2단계 구간입니다. 3단계까지 ' + (after.c2 - (state.baseKwh + kwhMonth)).toLocaleString('ko-KR') + 'kWh 남았습니다.';
+    } else {
+      tip = '1단계 구간이라 아직 가장 저렴한 단가가 적용됩니다.';
+    }
+    if (after.kSuper > 0) tip = '하계·동계 1,000kWh를 넘어 슈퍼유저요금(' + after.superUnit + '원/kWh)이 적용됩니다.';
+    el.cliffTip.textContent = tip;
+
+    var rows = '';
+    rows += '<tr><td>기존 사용량</td><td>' + E.won(state.baseKwh) + ' kWh</td></tr>';
+    rows += '<tr><td>' + (el.name.value || '이 가전') + ' 사용량</td><td>+' + E.num(kwhMonth, kwhMonth < 10 ? 1 : 0) + ' kWh</td></tr>';
+    rows += '<tr class="sub"><td>· 소비전력 ' + E.num(watt, 0) + 'W × ' + E.num(hours, 1) + '시간 × ' + days + '일 × ' + qty + '대</td><td></td></tr>';
+    rows += '<tr><td>기존 예상 청구액</td><td>' + E.won(res.before.total) + '원</td></tr>';
+    rows += '<tr><td>추가 후 예상 청구액</td><td>' + E.won(after.total) + '원</td></tr>';
+    rows += '<tr class="total"><td>늘어나는 금액</td><td>' + E.won(res.diff) + '원</td></tr>';
+    el.detail.innerHTML = rows;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-voltage]'), function (b) {
+    b.addEventListener('click', function () {
+      state.voltage = b.dataset.voltage;
+      localStorage.setItem('et_voltage', state.voltage);
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-season]'), function (b) {
+    b.addEventListener('click', function () {
+      state.season = b.dataset.season;
+      localStorage.setItem('et_season', state.season);
+      render();
+    });
+  });
+  el.hoursRange.addEventListener('input', function () {
+    el.hours.value = el.hoursRange.value;
+    render();
+  });
+  [el.watt, el.hours, el.days, el.qty, el.name].forEach(function (i) {
+    i.addEventListener('input', render);
+  });
+  el.baseKwh.addEventListener('input', function () {
+    state.baseKwh = Math.max(0, Math.min(3000, Number(el.baseKwh.value || 0)));
+    localStorage.setItem('et_base_kwh', state.baseKwh);
+    render();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#presetTable .chip'), function (btn) {
+    btn.addEventListener('click', function () {
+      el.watt.value = btn.dataset.w;
+      el.hours.value = btn.dataset.h;
+      el.hoursRange.value = btn.dataset.h;
+      el.name.value = btn.dataset.n;
+      render();
+      el.watt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
