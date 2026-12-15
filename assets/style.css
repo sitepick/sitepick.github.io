@@ -304,7 +304,7 @@ a:hover { text-decoration: underline; }
   border-radius: 11px;
 }
 .num-box input {
-  width: 88px;
+  width: 96px;
   border: 0;
   background: transparent;
   color: var(--text);
@@ -316,6 +316,11 @@ a:hover { text-decoration: underline; }
   padding: 0;
 }
 .num-box .unit { font-size: 13px; font-weight: 700; color: var(--muted); }
+
+/* 숫자 입력의 증감 화살표를 숨겨 값과 단위가 겹치지 않게 한다 */
+.num-box input[type="number"]::-webkit-outer-spin-button,
+.num-box input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.num-box input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
 input[type="range"] {
   width: 100%;
@@ -497,6 +502,20 @@ details.faq .answer p:last-child { margin-bottom: 0; }
   font-weight: 700;
 }
 .skip-link:focus { left: 8px; }
+
+@media (max-width: 520px) {
+  .container, .container-narrow { padding: 0 14px; }
+  .hero { padding: 28px 0 16px; }
+  .hero p { font-size: 15.5px; }
+  .card { padding: 16px; }
+  .meter { padding: 16px; }
+  .seg-btn { font-size: 12.5px; padding: 8px 4px; }
+  .meter-amount { font-size: 30px; }
+  .bar-legend { font-size: 10px; }
+  .chip { font-size: 12px; padding: 6px 9px; }
+  .num-box input { width: 88px; font-size: 17px; }
+  .site-nav a { padding: 7px 9px; font-size: 14px; }
+}
 
 @media print {
   .site-header, .site-footer, .chips, input[type="range"], .seg-group { display: none !important; }

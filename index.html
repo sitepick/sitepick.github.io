@@ -340,7 +340,11 @@
       var bySeason = r.hasSuper && totalKwh > 1000 ? '' : '';
       cliffTip.textContent = '3단계까지 ' + (r.c2 - totalKwh) + 'kWh 남았습니다. ' + r.c2 + 'kWh를 넘기면 기본요금만 ' + E.won(jump) + '원 오릅니다.' + bySeason;
     } else {
-      cliffTip.textContent = '지금은 3단계 구간입니다. 초과분 ' + r.k3 + 'kWh에는 kWh당 ' + r1(r.unitRates[2]) + '원이 적용됩니다.';
+      if (r.kSuper > 0) {
+        cliffTip.textContent = '3단계 구간이면서 1,000kWh를 넘어, 초과분 ' + r.kSuper.toLocaleString('ko-KR') + 'kWh에는 슈퍼유저요금 ' + r1(r.superUnit) + '원/kWh이 적용됩니다.';
+      } else {
+        cliffTip.textContent = '지금은 3단계 구간입니다. 초과분 ' + r.k3 + 'kWh에는 kWh당 ' + r1(r.unitRates[2]) + '원이 적용됩니다.';
+      }
     }
 
     var rows = '';
