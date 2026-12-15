@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://wjdtjrgus2914-sys.github.io/sitemap.xml
+Sitemap: https://sitepick.github.io/wjdtjrgus2914-sys.github.io/sitemap.xml
