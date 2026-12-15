@@ -319,6 +319,8 @@
     detail: document.getElementById('detailTable')
   };
 
+  function r1(n) { return Number(n).toFixed(1); }
+
   function readNum(input, def, min, max) {
     var v = Number(input.value);
     if (!isFinite(v)) v = def;
@@ -362,13 +364,13 @@
 
     var tip = '';
     if (state.baseKwh + kwhMonth > after.c2) {
-      tip = '이 가전을 더하면 3단계 구간에 들어갑니다. 추가 1kWh당 ' + after.unitRates[2] + '원이 적용돼 요금이 빠르게 늘어납니다.';
+      tip = '이 가전을 더하면 3단계 구간에 들어갑니다. 추가 1kWh당 ' + r1(after.unitRates[2]) + '원이 적용돼 요금이 빠르게 늘어납니다.';
     } else if (after.tier === 2) {
       tip = '2단계 구간입니다. 3단계까지 ' + (after.c2 - (state.baseKwh + kwhMonth)).toLocaleString('ko-KR') + 'kWh 남았습니다.';
     } else {
       tip = '1단계 구간이라 아직 가장 저렴한 단가가 적용됩니다.';
     }
-    if (after.kSuper > 0) tip = '하계·동계 1,000kWh를 넘어 슈퍼유저요금(' + after.superUnit + '원/kWh)이 적용됩니다.';
+    if (after.kSuper > 0) tip = '하계·동계 1,000kWh를 넘어 슈퍼유저요금(' + r1(after.superUnit) + '원/kWh)이 적용됩니다.';
     el.cliffTip.textContent = tip;
 
     var rows = '';

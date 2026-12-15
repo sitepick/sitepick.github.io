@@ -285,6 +285,8 @@
   var cliffTip = document.getElementById('cliffTip');
   var receipt = document.getElementById('receiptTable').querySelector('tbody');
 
+  function r1(n) { return Number(n).toFixed(1); }
+
   function render() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-voltage]'), function (b) {
       b.classList.toggle('active', b.dataset.voltage === state.voltage);
@@ -314,7 +316,7 @@
 
     totalAmount.innerHTML = E.won(r.total) + '<span>원</span>';
     var vLabel = state.voltage === 'low' ? '주택용 저압' : '주택용 고압';
-    meterSub.textContent = '총 ' + totalKwh.toLocaleString('ko-KR') + ' kWh · ' + vLabel + ' (' + r.seasonLabel + ')';
+    meterSub.textContent = '총 ' + totalKwh.toLocaleString('ko-KR') + ' kWh · ' + vLabel + ' · ' + r.seasonLabel;
     avgUnit.textContent = totalKwh > 0 ? 'kWh당 약 ' + E.won(r.avgUnit) + '원' : '0원';
 
     tierBadge.className = 'tier-badge tier-' + r.tier;
@@ -338,18 +340,18 @@
       var bySeason = r.hasSuper && totalKwh > 1000 ? '' : '';
       cliffTip.textContent = '3단계까지 ' + (r.c2 - totalKwh) + 'kWh 남았습니다. ' + r.c2 + 'kWh를 넘기면 기본요금만 ' + E.won(jump) + '원 오릅니다.' + bySeason;
     } else {
-      cliffTip.textContent = '지금은 3단계 구간입니다. 초과분 ' + r.k3 + 'kWh에는 kWh당 ' + r.unitRates[2] + '원이 적용됩니다.';
+      cliffTip.textContent = '지금은 3단계 구간입니다. 초과분 ' + r.k3 + 'kWh에는 kWh당 ' + r1(r.unitRates[2]) + '원이 적용됩니다.';
     }
 
     var rows = '';
     rows += '<tr><td>기본요금 (' + r.tier + '단계)</td><td>' + E.won(r.baseFee) + '원</td></tr>';
     rows += '<tr><td>전력량요금 합계</td><td>' + E.won(r.energyFee) + '원</td></tr>';
-    rows += '<tr class="sub"><td>· 1단계 (' + r.k1.toLocaleString('ko-KR') + ' kWh × ' + r.unitRates[0] + '원)</td><td>' + E.won(r.p1) + '원</td></tr>';
-    if (r.k2 > 0) rows += '<tr class="sub"><td>· 2단계 (' + r.k2.toLocaleString('ko-KR') + ' kWh × ' + r.unitRates[1] + '원)</td><td>' + E.won(r.p2) + '원</td></tr>';
-    if (r.k3 > 0) rows += '<tr class="sub"><td>· 3단계 (' + r.k3.toLocaleString('ko-KR') + ' kWh × ' + r.unitRates[2] + '원)</td><td>' + E.won(r.p3) + '원</td></tr>';
-    if (r.kSuper > 0) rows += '<tr class="sub"><td>· 슈퍼유저 (' + r.kSuper.toLocaleString('ko-KR') + ' kWh × ' + r.superUnit + '원)</td><td>' + E.won(r.pSuper) + '원</td></tr>';
-    rows += '<tr><td>기후환경요금 (' + E.CLIMATE_RATE + '원 × ' + totalKwh.toLocaleString('ko-KR') + ')</td><td>' + E.won(r.climateFee) + '원</td></tr>';
-    rows += '<tr><td>연료비조정요금 (+' + E.FUEL_RATE + '원 × ' + totalKwh.toLocaleString('ko-KR') + ')</td><td>' + E.won(r.fuelFee) + '원</td></tr>';
+    rows += '<tr class="sub"><td>· 1단계 (' + r.k1.toLocaleString('ko-KR') + ' kWh × ' + r1(r.unitRates[0]) + '원)</td><td>' + E.won(r.p1) + '원</td></tr>';
+    if (r.k2 > 0) rows += '<tr class="sub"><td>· 2단계 (' + r.k2.toLocaleString('ko-KR') + ' kWh × ' + r1(r.unitRates[1]) + '원)</td><td>' + E.won(r.p2) + '원</td></tr>';
+    if (r.k3 > 0) rows += '<tr class="sub"><td>· 3단계 (' + r.k3.toLocaleString('ko-KR') + ' kWh × ' + r1(r.unitRates[2]) + '원)</td><td>' + E.won(r.p3) + '원</td></tr>';
+    if (r.kSuper > 0) rows += '<tr class="sub"><td>· 슈퍼유저 (' + r.kSuper.toLocaleString('ko-KR') + ' kWh × ' + r1(r.superUnit) + '원)</td><td>' + E.won(r.pSuper) + '원</td></tr>';
+    rows += '<tr><td>기후환경요금 (' + r1(E.CLIMATE_RATE) + '원 × ' + totalKwh.toLocaleString('ko-KR') + ')</td><td>' + E.won(r.climateFee) + '원</td></tr>';
+    rows += '<tr><td>연료비조정요금 (+' + r1(E.FUEL_RATE) + '원 × ' + totalKwh.toLocaleString('ko-KR') + ')</td><td>' + E.won(r.fuelFee) + '원</td></tr>';
     if (r.minimumApplied) rows += '<tr class="sub"><td>· 월 최저요금 적용</td><td>' + E.won(r.minCharge) + '원</td></tr>';
     rows += '<tr class="sub"><td>전기요금계</td><td>' + E.won(r.subtotal) + '원</td></tr>';
     rows += '<tr class="sub"><td>부가가치세 (10%)</td><td>' + E.won(r.vat) + '원</td></tr>';
