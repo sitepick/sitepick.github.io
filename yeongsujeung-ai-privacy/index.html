@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 | 영수증 AI</title>
+<meta name="description" content="영수증 AI(운영자 sitepick)의 개인정보처리방침입니다. 수집·처리하는 정보, 처리 목적, Supabase·Google ML Kit·Google Gemini API·Google AdMob 등 외부 서비스, 보유 및 파기 방법을 안내합니다.">
+<link rel="canonical" href="https://sitepick.github.io/yeongsujeung-ai-privacy/">
+<meta name="theme-color" content="#0d6e63">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6e63'/%3E%3Cpath d='M19 14h20l8 8v28H19z' fill='%23fff'/%3E%3Cpath d='M39 14v8h8' fill='%23b7e4dc'/%3E%3Cpath d='M25 31h16M25 37h16M25 43h10' stroke='%230d6e63' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #f3f7f6;
+  --surface: #ffffff;
+  --surface-sub: #f7faf9;
+  --text: #10201d;
+  --text-soft: #334b46;
+  --muted: #617873;
+  --line: #dde8e5;
+  --brand: #0d6e63;
+  --brand-dark: #095a51;
+  --brand-soft: #e3f3ef;
+  --accent: #b45309;
+  --accent-soft: #fdf3e3;
+  --shadow: 0 6px 20px rgba(15, 40, 36, .07);
+  --radius: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1413;
+    --surface: #121e1c;
+    --surface-sub: #182725;
+    --text: #eaf3f1;
+    --text-soft: #c3d6d2;
+    --muted: #93aaa6;
+    --line: #253a37;
+    --brand: #4fd1c5;
+    --brand-dark: #81e6da;
+    --brand-soft: rgba(79, 209, 197, .13);
+    --accent: #f6ad55;
+    --accent-soft: rgba(246, 173, 85, .13);
+    --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { width: 100%; max-width: 820px; margin: 0 auto; padding: 0 18px; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: saturate(180%) blur(10px);
+}
+.site-header .bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: -.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+.brand:hover { text-decoration: none; }
+.brand .mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: #fff;
+  flex: 0 0 auto;
+}
+.brand .mark svg { width: 19px; height: 19px; display: block; }
+.header-tag {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+main { padding-bottom: 28px; }
+.hero { padding: 38px 0 18px; }
+.hero .eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--brand);
+  background: var(--brand-soft);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(27px, 5vw, 38px);
+  line-height: 1.25;
+  letter-spacing: -.03em;
+  font-weight: 800;
+}
+.hero p { margin: 0; color: var(--text-soft); font-size: 16.5px; max-width: 680px; }
+
+.summary {
+  margin: 8px 0 6px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.summary h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.summary ul { margin: 0; padding-left: 19px; }
+.summary li { margin: 4px 0; color: var(--text-soft); font-size: 15px; }
+
+.card {
+  margin-top: 16px;
+  padding: 22px 22px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.card > h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+}
+.card > h2 .num {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 8px;
+  padding: 2px 8px;
+  line-height: 1.5;
+}
+.card h3 {
+  margin: 18px 0 6px;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.card h3:first-of-type { margin-top: 4px; }
+.card p { margin: 8px 0; color: var(--text-soft); }
+.card ul, .card ol { margin: 8px 0; padding-left: 20px; color: var(--text-soft); }
+.card li { margin: 5px 0; }
+.card li strong, .card p strong { color: var(--text); }
+.card .note {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  font-size: 14.5px;
+  color: var(--text-soft);
+  background: var(--surface-sub);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.card .warn {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--text-soft);
+}
+
+.table-wrap { overflow-x: auto; margin: 10px 0 4px; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  color: var(--text-soft);
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-sub);
+  white-space: nowrap;
+}
+td:first-child { font-weight: 700; color: var(--text); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+
+.contact-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  background: var(--brand-soft);
+  border-radius: 12px;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+.contact-box a { font-weight: 700; color: var(--brand-dark); }
+
+.site-footer {
+  margin-top: 26px;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.site-footer p { margin: 4px 0; }
+.site-footer .foot-brand { font-weight: 700; color: var(--text-soft); }
+
+.toc { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.toc li { margin: 0; color: var(--text-soft); font-size: 15px; }
+
+@media (max-width: 560px) {
+  body { font-size: 15.5px; }
+  .container { padding: 0 14px; }
+  .hero { padding: 28px 0 12px; }
+  .card { padding: 18px 16px 16px; }
+  .card > h2 { font-size: 18.5px; }
+  .summary { padding: 15px 16px; }
+  .brand { font-size: 16px; }
+  .header-tag { font-size: 11.5px; padding: 3px 8px; }
+  .site-footer { padding-bottom: 24px; }
+}
+@media print {
+  .site-header { position: static; }
+  body { background: #fff; }
+  .card, .summary { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container bar">
+    <a class="brand" href="./">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>
+      </span>
+      영수증 AI
+    </a>
+    <span class="header-tag">개인정보처리방침</span>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <div class="hero">
+      <span class="eyebrow">시행일 2026년 12월 19일</span>
+      <h1>개인정보처리방침</h1>
+      <p>영수증 AI(이하 “앱”)는 운영자 <strong>sitepick</strong>이 제공하는 Android 앱입니다. 이 방침은 앱이 어떤 정보를 수집·처리하고, 어떤 목적으로 사용하며, 이용자가 그 정보를 어떻게 관리·삭제할 수 있는지 안내합니다.</p>
+    </div>
+
+    <section class="summary" aria-label="핵심 요약">
+      <h2>핵심 요약</h2>
+      <ul>
+        <li>영수증 이미지와 지출 내역은 앱 기능(영수증 인식·지출 관리·엑셀 내보내기)을 위해서만 처리합니다.</li>
+        <li>기기 내 <strong>빠른 판독</strong>은 기기 안에서 처리되며, <strong>AI 정밀 판독</strong>을 선택한 경우에만 영수증 이미지가 서버를 거쳐 Google Gemini API로 전송됩니다.</li>
+        <li>저장한 지출 내역과 영수증 사진은 앱 내 상세 화면에서 언제든 즉시 삭제할 수 있고, 전체 삭제는 문의 이메일로 요청할 수 있습니다.</li>
+        <li>앱에는 Google AdMob 광고가 포함되어 있으며, 이 과정에서 Google이 광고 식별자 등 기기 정보를 처리할 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">1</span>수집·처리하는 정보</h2>
+
+      <h3>가. 영수증 이미지</h3>
+      <p>이용자가 카메라로 촬영하거나 갤러리에서 선택한 영수증 이미지를 처리합니다. 앱은 이용자가 직접 촬영·선택한 영수증 이미지만 사용하며, 갤러리의 다른 사진에 접근하지 않습니다.</p>
+      <ul>
+        <li><strong>빠른 판독(무료):</strong> Google ML Kit 한국어 문자 인식으로 <strong>기기 안에서</strong> 영수증 글자를 읽습니다. 이 단계에서는 영수증 이미지를 외부 서버로 전송하지 않습니다.</li>
+        <li><strong>AI 정밀 판독(선택):</strong> 이용자가 버튼을 눌러 동의한 경우에만, 앱이 줄인 영수증 이미지를 Supabase Edge Function을 거쳐 Google Gemini API로 보내 내용을 분석합니다.</li>
+        <li><strong>저장:</strong> 이용자가 저장을 누르면 영수증 사진이 Supabase의 <strong>비공개 파일 저장소</strong>에 업로드되며, 본인 계정의 데이터에만 접근할 수 있도록 RLS(행 수준 보안) 정책이 적용됩니다.</li>
+      </ul>
+
+      <h3>나. 지출 내역</h3>
+      <p>이용자가 저장·수정하는 지출 내역을 Supabase 데이터베이스에 계정별로 보관합니다.</p>
+      <ul>
+        <li>사용일, 금액, 상호명, 분류, 사용 용도, 사용 장소, 비고</li>
+        <li>지출 구분(개인 / 회사), 사용자 확인 여부, 판독 방식(빠른 판독·AI 정밀 판독·직접 입력) 등 앱 화면 표시에 필요한 항목</li>
+        <li>영수증 원문 인식 결과(OCR 텍스트)</li>
+      </ul>
+
+      <h3>다. 계정·인증 정보</h3>
+      <ul>
+        <li><strong>익명 인증 식별자:</strong> 앱을 처음 실행하면 별도 가입 없이 기기를 자동 연결하기 위해 Supabase Auth가 익명 사용자를 생성하며, 이때 익명 인증 식별자가 만들어집니다.</li>
+        <li><strong>이메일 주소(선택):</strong> 이용자가 원하는 경우 이메일을 연결(회원가입·로그인)할 수 있으며, 이때 이메일 주소가 Supabase Auth에 저장됩니다. 비밀번호는 로그인 인증을 위해서만 Supabase Auth가 처리하며, 앱 운영자가 이를 따로 보관하지 않습니다.</li>
+      </ul>
+
+      <h3>라. 기기 권한</h3>
+      <ul>
+        <li><strong>카메라:</strong> 영수증 촬영을 누를 때만 사용합니다.</li>
+        <li><strong>인터넷:</strong> 로그인, 데이터 저장·조회, AI 정밀 판독, 광고 표시에 사용합니다.</li>
+      </ul>
+
+      <h3>마. 광고 관련 정보</h3>
+      <p>앱은 Google AdMob 광고(하단 배너 광고, AI 정밀 판독 보상형 광고)를 표시합니다. 이 과정에서 Google 광고 SDK가 광고 식별자(Advertising ID) 등 기기 정보를 처리할 수 있습니다. 자세한 내용은 아래 3항의 Google AdMob 안내를 참고해 주세요.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span>처리 목적</h2>
+      <p>앱이 수집·처리하는 정보는 다음 목적에만 사용합니다.</p>
+      <ul>
+        <li>영수증 인식(기기 내 빠른 판독 및 선택 시 AI 정밀 판독)과 판독 결과 정리</li>
+        <li>지출 내역의 저장·조회·수정·삭제 및 기간별 통계</li>
+        <li>지출 내역의 엑셀(.xlsx) 파일 내보내기</li>
+        <li>계정 로그인·기기 자동 연결과 데이터를 계정별로 안전하게 분리 보관</li>
+        <li>광고 게재를 통한 앱 운영비 충당</li>
+        <li>문의 응대와 오류·보안 문제 확인</li>
+      </ul>
+      <p class="note">앱은 위 목적과 무관하게 정보를 판매하거나 다른 목적으로 이용하지 않습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span>제3자 처리 및 외부 서비스</h2>
+      <p>앱은 기능 제공을 위해 아래 외부 서비스를 이용합니다. 각 서비스는 자체 개인정보처리방침에 따라 정보를 처리하며, 서비스에 따라 해외(미국 등) 서버에서 정보가 처리될 수 있습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">서비스</th>
+              <th scope="col">이용 목적</th>
+              <th scope="col">관련 정보</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Supabase</td>
+              <td>데이터베이스, 비공개 파일 저장소(Storage), Edge Function(<code>analyze-receipt</code>)을 통한 AI 판독 요청 중계, 익명·이메일 인증</td>
+              <td>지출 내역, 영수증 이미지, OCR 텍스트, 익명 인증 식별자, (선택) 이메일 주소</td>
+            </tr>
+            <tr>
+              <td>Google ML Kit</td>
+              <td>기기 내에서 영수증 글자를 인식하는 무료 <strong>빠른 판독</strong></td>
+              <td>기기 안에서만 처리되며, 이 단계에서 영수증 이미지를 외부로 전송하지 않습니다.</td>
+            </tr>
+            <tr>
+              <td>Google Gemini API</td>
+              <td><strong>AI 정밀 판독</strong>을 선택한 경우에만, 서버를 통해 영수증 이미지를 분석하고 지출 항목을 정리</td>
+              <td>이용자가 선택한 영수증 이미지(압축본)와 판독 요청 내용. 이미지는 판독 결과를 돌려주기 위한 목적으로만 전송하며, Google의 API 약관·개인정보처리방침에 따라 처리됩니다.</td>
+            </tr>
+            <tr>
+              <td>Google AdMob</td>
+              <td>하단 배너 광고 및 AI 정밀 판독 보상형 광고 게재</td>
+              <td>광고 식별자(Advertising ID), 기기·광고 노출 관련 정보 등 Google 광고 SDK가 처리하는 정보</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Google 광고 및 맞춤형 광고 설정</h3>
+      <ul>
+        <li>Google을 포함한 제3자 광고 사업자는 광고 게재·측정을 위해 쿠키·광고 식별자 등 기기 식별자를 사용할 수 있습니다.</li>
+        <li>이용자는 Android 기기의 <strong>설정 → Google → 광고</strong>에서 광고 ID를 재설정하거나 맞춤형 광고를 사용하지 않도록 설정할 수 있습니다.</li>
+        <li>자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 개인정보처리방침</a>과 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google 광고 기술 정책</a>에서 확인할 수 있습니다.</li>
+        <li>맞춤형 광고를 사용하지 않도록 설정해도 광고는 계속 표시되지만, 이용자의 관심사와 무관한 광고가 표시될 수 있습니다.</li>
+      </ul>
+      <p class="note">앱은 위 서비스 제공에 필요한 범위를 넘어 이용자의 정보를 제3자에게 판매하거나 제공하지 않습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span>보유 기간 및 파기</h2>
+      <ul>
+        <li><strong>지출 내역·영수증 사진:</strong> 이용자가 앱에서 삭제할 때까지 Supabase 계정에 보관됩니다.</li>
+        <li><strong>개별 삭제(즉시):</strong> 앱 내 <strong>상세 화면</strong>에서 지출 항목을 삭제하면 해당 지출과 연결된 영수증 사진이 즉시 삭제됩니다. 상세 화면에서 영수증 사진을 바로 삭제할 수도 있습니다.</li>
+        <li><strong>전체 삭제 요청:</strong> 계정과 저장된 모든 데이터(지출 내역·영수증 사진 포함)의 전체 삭제를 원하시면 아래 문의 이메일로 요청해 주세요. 본인 확인 후 지체 없이 삭제합니다.</li>
+        <li><strong>앱 삭제 시:</strong> 기기에 설치된 앱과 앱 내부 데이터는 삭제되지만, 클라우드(Supabase)에 저장된 지출 내역·영수증 사진은 남아 있습니다. 클라우드 데이터까지 삭제하려면 앱에서 직접 삭제하거나 전체 삭제를 요청해 주세요.</li>
+        <li><strong>AI 정밀 판독 요청:</strong> 판독을 위해 전송한 영수증 이미지는 판독 결과를 돌려주기 위한 목적으로만 사용하며, 이후 처리는 Google의 API 약관·개인정보처리방침을 따릅니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">5</span>이용자의 권리와 행사 방법</h2>
+      <ul>
+        <li>앱 내 내역·상세 화면에서 지출 내역을 조회·수정·삭제할 수 있습니다.</li>
+        <li>상세 화면에서 영수증 사진을 확인하고 삭제할 수 있습니다.</li>
+        <li>계정 전체의 데이터 삭제를 문의 이메일로 요청할 수 있습니다.</li>
+        <li>기기 설정에서 광고 ID 재설정·맞춤형 광고 해제를 선택할 수 있습니다.</li>
+        <li>선택적으로 연결한 이메일 계정은 앱 설정 화면에서 확인할 수 있으며, 계정과 데이터의 전체 삭제는 문의 이메일로 요청할 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">6</span>아동의 개인정보</h2>
+      <p>앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">7</span>문의처</h2>
+      <p>개인정보 처리에 대한 문의, 불만, 정정·삭제 요청은 아래 이메일로 보내 주시면 확인 후 답변드립니다.</p>
+      <div class="contact-box">
+        <span>운영자: <strong>sitepick</strong> (영수증 AI)</span>
+        <span>이메일: <a href="mailto:sauoda1078@naver.com">sauoda1078@naver.com</a></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">8</span>방침의 변경</h2>
+      <p>이 방침은 법령이나 앱 기능·서비스의 변경에 따라 개정될 수 있습니다. 중요한 변경이 있는 경우 이 페이지에 시행일과 함께 게시합니다.</p>
+      <p class="note">공고일 및 시행일: 2026년 12월 19일</p>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p class="foot-brand">영수증 AI · 개인정보처리방침</p>
+    <p>운영자: sitepick · 문의: <a href="mailto:sauoda1078@naver.com">sauoda1078@naver.com</a></p>
+    <p>© 2026 영수증 AI · 시행일 2026년 12월 19일</p>
+  </div>
+</footer>
+
+</body>
+</html>
